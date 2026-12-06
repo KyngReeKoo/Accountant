@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accountant</title>
+    <meta
+      name="description"
+      content="A double-entry bookkeeping app with a chart of accounts, journal entries, invoices, and financial reports."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <span class="brand-text">
+            <strong>Accountant</strong>
+            <small id="company-label">Double-entry books</small>
+          </span>
+        </div>
+
+        <nav class="nav" id="nav">
+          <a href="#/dashboard" data-route="dashboard"><span class="nav-icon">◧</span> Dashboard</a>
+          <a href="#/accounts" data-route="accounts"><span class="nav-icon">▤</span> Chart of accounts</a>
+          <a href="#/journal" data-route="journal"><span class="nav-icon">✎</span> Journal</a>
+          <a href="#/reports" data-route="reports"><span class="nav-icon">▦</span> Reports</a>
+          <a href="#/invoices" data-route="invoices"><span class="nav-icon">▣</span> Invoices</a>
+          <a href="#/contacts" data-route="contacts"><span class="nav-icon">◍</span> Contacts</a>
+          <a href="#/settings" data-route="settings"><span class="nav-icon">⚙</span> Settings</a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <span class="dot"></span>
+          <span>Local SQLite database</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="heading">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">A live snapshot of your books</p>
+          </div>
+          <div class="topbar-actions" id="topbar-actions"></div>
+        </header>
+
+        <section class="view" id="view" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <dialog id="modal" class="modal"></dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
